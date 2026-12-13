@@ -1,0 +1,13 @@
+# Python virtual environments
+venv/
+.venv/
+backend/venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Runtime SQLite database
+*.db
+backend/ram_monitor.db

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAM Usage After Startup | Monitor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">◈</span><div><b>RAM</b><small>MONITOR</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav active" href="#overview">▦ &nbsp; Overview</a>
+    <a class="nav" href="#applications">▤ &nbsp; Applications</a>
+    <a class="nav" href="#simulation">◷ &nbsp; Startup simulation</a>
+    <div class="sidebar-bottom"><span class="live-dot"></span> Local device monitoring</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">OPERATING SYSTEMS PROJECT</p><h1>RAM Usage After Startup</h1><p class="subtitle">Understand and monitor how memory is shared across your laptop.</p></div>
+      <div class="status-pill"><span class="live-dot"></span><span id="connection">Connecting...</span></div>
+    </header>
+
+    <section id="overview">
+      <div class="section-heading"><div><h2>System overview</h2><p>Actual readings from this computer</p></div><span class="updated" id="updated">Waiting for data...</span></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total RAM</span><span class="stat-icon blue">▣</span></div><strong id="totalRam">--</strong><small>Installed physical memory</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Used RAM</span><span class="stat-icon purple">▥</span></div><strong id="usedRam">--</strong><small id="ramPercent">--% of total memory</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Available RAM</span><span class="stat-icon green">◫</span></div><strong id="availableRam">--</strong><small>Memory available to applications</small></article>
+        <article class="stat-card"><div class="stat-top"><span>CPU usage</span><span class="stat-icon orange">⌁</span></div><strong id="cpuUsage">--</strong><small>Current processor utilization</small></article>
+      </div>
+    </section>
+
+    <section class="panel" id="overview-graph">
+      <div class="panel-heading"><div><h2>Live system monitoring</h2><p>RAM and CPU readings over time</p></div><span class="live-tag"><span class="live-dot"></span> LIVE · 5 SEC</span></div>
+      <div class="chart-wrap"><canvas id="systemChart"></canvas></div>
+    </section>
+
+    <section class="panel" id="applications">
+      <div class="panel-heading"><div><h2>Application monitoring</h2><p>Each running process is measured separately</p></div><span class="count-tag" id="processCount">0 processes</span></div>
+      <div class="app-layout">
+        <div class="table-wrap">
+          <table><thead><tr><th>APPLICATION / PROCESS</th><th>PID</th><th>RAM (MB)</th><th>CPU</th></tr></thead><tbody id="processTable"><tr><td colspan="4" class="empty">Waiting for process data...</td></tr></tbody></table>
+        </div>
+        <div class="app-chart-card">
+          <label for="processSelect">SELECT APPLICATION</label>
+          <select id="processSelect"><option value="">Select a process</option></select>
+          <div class="chart-title">Selected application's RAM</div>
+          <div class="small-chart"><canvas id="processChart"></canvas></div>
+          <p class="chart-foot" id="processFoot">Choose an application to view its memory history.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="simulation">
+      <div class="panel-heading"><div><h2>Startup simulation</h2><p>Illustrative 8 GB laptop values based on the project presentation</p></div><span class="demo-tag">DEMO DATA</span></div>
+      <div class="simulation-controls"><button id="startSimulation">▶ Run startup simulation</button><button class="secondary" id="resetSimulation">Reset</button><span id="simStatus">Ready to simulate</span></div>
+      <div class="stage-list" id="stageList"></div>
+      <div class="simulation-result"><div><span>Simulated RAM used</span><strong id="simUsed">0 MB</strong></div><div class="sim-bar"><div id="simBar"></div></div><div><span>Simulated RAM free</span><strong id="simFree">8,192 MB</strong></div></div>
+      <p class="note">Note: This section uses the simplified teaching values from the PPT. It does not change or control your laptop's actual memory.</p>
+    </section>
+
+    <footer>RAM Usage After Startup · HTML, CSS, JavaScript, Python FastAPI & SQLite</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
