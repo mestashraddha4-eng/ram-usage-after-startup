@@ -11,7 +11,7 @@ PROJECT FEATURES
 
 REQUIREMENTS
 1. Python 3.10 or newer
-2. Visual Studio Code
+2. Visual Studio Code.
 3. Internet connection for Chart.js CDN and Google Fonts (the monitoring API itself is local)
 
 FOLDER STRUCTURE
